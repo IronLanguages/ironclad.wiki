@@ -77,5 +77,13 @@ from a `cmd.exe` shell, should build everything required by Ironclad.
 
  $ c:\Python27\Scripts\Scones.bat
 
+=== Clean ===
+
+ $ c:\Python27\Scripts\Scones.bat -c
+
+=== Test ===
+
+ $ c:\Python27\Scripts\Scones.bat test
+
 ---
 The original, a bit outdated instructions can be found under `doc/build.txt`
