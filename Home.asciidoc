@@ -1,4 +1,8 @@
 = Welcome to the ironclad wiki! =
 
 
-link:building[Building]
+Up to date link:building[building instructions]
+
+TODO:
+
+- re-populate `stub/*` based on cpython 2.7.8
