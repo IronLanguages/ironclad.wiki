@@ -1,7 +1,7 @@
 = Welcome to the ironclad wiki! =
 
 
-Up to date link:building[building instructions]
+Up to date link:building[building instructions].
 
 TODO:
 

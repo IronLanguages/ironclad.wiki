@@ -1,5 +1,5 @@
 == Building under windows ==
-=== Install dependencies ===
+=== Install build dependencies ===
 * Python 2.7 https://www.python.org/ftp/python/2.7.8/python-2.7.8.msi[python-2.7.8.msi]
 * SCons 2.3.4 http://skylink.dl.sourceforge.net/project/scons/scons/2.3.4/scons-2.3.4-setup.exe[scons-2.3.4-setup.exe]
 * mingw http://heanet.dl.sourceforge.net/project/mingw/Installer/mingw-get-setup.exe[mingw-get-setup.exe]
@@ -35,7 +35,7 @@ in `cmd.exe` with administrator privileges, change dir to the build and invoke
 
  $ mingw32-make.exe install
 
-* IronPython 2.7.5b3 https://ironpython.codeplex.com/downloads/get/815750[IronPython-2.7.5b3.msi]
+* IronPython 2.7.5 https://github.com/IronLanguages/main/releases/download/ipy-2.7.5/IronPython-2.7.5.msi[IronPython-2.7.5.msi]
 * install `pyexpat` from fepy
 +
 take https://fepy.svn.sourceforge.net/svnroot/fepy/trunk/lib/pyexpat.py[pyexpat.py] rename to `expat.py` and copy into `"c:/Program Files (x86)/IronPython 2.7/lib/xml/parsers"`
@@ -55,7 +55,27 @@ once setup is complete copy `nasm.exe` to `MinGW/bin`
 
  $ copy C:\Users\auser\AppData\Local\nasm\nasm.exe c:\MinGW\bin
 
-* up to date version of .NET
+* up to date version of .NET (4.0 or better). No effort is made to
+  support .NET 3.5 (CLR 2.0)
+
+At this point the version check script (`bin/versions.bat`) can be
+used to verify configuration.
+
+```
+c:\Users\auser\github\ironclad\bin>versions.bat
+MINGWBASEDIR=C:\MinGW
+gcc version 4.8.1 (GCC)
+GNU gdb (GDB) 7.6.1
+NASM version 2.11.06 compiled on Oct 20 2014
+GNU ld (GNU Binutils) 2.24
+GNU windres (GNU Binutils) 2.24
+GNU dlltool (GNU Binutils) 2.24
+PExports 0.46; Originally written 1998, Anders Norlander
+GNU Make 3.82.90
+#define __MINGW32_VERSION           3.20
+#define __W32API_VERSION 3.17
+```
+
 
 === Edit SConstruct ===
 Ironclad's build process is configured by `SConstruct` in the top-
@@ -81,9 +101,30 @@ from a `cmd.exe` shell, should build everything required by Ironclad.
 
  $ c:\Python27\Scripts\Scones.bat -c
 
+== Testing ==
+
+=== Test dependencies ===
+
+* pysvn http://pysvn.tigris.org/files/documents/1233/49356/py27-pysvn-svn185-1.7.9-1572.exe[pysvn 1.7.9]
+* numpy http://www.lfd.uci.edu/~gohlke/pythonlibs/girnt9fk/numpy-MKL-1.9.1.win32-py2.7.exe[numpy 1.9.1]
++
+patch numpy:
+
+ $ cd c:\Python27\Lib\site-packages
+ $ patch -p0 < c:\Users\auser\github\ironclad\misc\numpy.patch
+
+*Note*: numpy is known to be broken.
+
 === Test ===
+
+You can either fire up a complete test suite:
 
  $ c:\Python27\Scripts\Scones.bat test
 
+Or select subset, giving module, class or individual test case.
+
+ $ set IRONPYTHONPATH=.;C:\Python27\DLLs;C:\Python27\Lib\site-packages
+ $ ipy runtests.py tests.functionalitytest.BZ2Test.testFunctionsWork
+
 ---
-The original, a bit outdated instructions can be found under `doc/build.txt`
+The original and outdated instructions can be found under `doc/build.txt`
