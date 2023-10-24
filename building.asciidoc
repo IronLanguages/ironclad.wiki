@@ -1,3 +1,6 @@
+The following instructions are for building Ironclad 2.7 from the _master_ branch.
+Building instructions for Ironclad 3.4 are in the _README_ on the _ipy3-wip_ branch.
+
 == Building under windows ==
 === Install build dependencies ===
 * Python 2.7 https://www.python.org/ftp/python/2.7.8/python-2.7.8.msi[python-2.7.8.msi]
