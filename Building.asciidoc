@@ -53,7 +53,7 @@ and change anything that looks wrong for your system. The values provided in cur
 
 === Build ===
 
-Having done the above, running `scons` in the project root directory (`C:\ironclad` in Docker container), in your favourite shell, should build everything required by Ironclad. By default, it will build a release configuration targeting the .NET Framework. To build for other frameworks or configurations, use SCons build parameters on the `scons` command line, like `scons framework=all configuration=debug`. Run `scons -h` for info about supported build parameters and options, their accepted values, and where the final build artifacts are placed.
+Having done the above, running `scons` in the project root directory (`C:\ironclad` in Docker container), in your favourite shell, should build everything required by Ironclad. By default, it will build a release configuration targeting the .NET Framework. To build for other frameworks or configurations, use SCons build parameters on the `scons` command line, like `scons framework=all configuration=debug`. The final build output is placed in directory 'out/«configuration»/«framework»'. Intermediate build artifacts are placed in 'build/«configuration»/«framework»'. Run `scons -h` for info about supported build parameters and options, their accepted values, and where the final build artifacts are placed.
 
 === Clean ===
 
@@ -72,7 +72,7 @@ scons test configuration=all framework=all
 
 === Running single test case ===
 
-To run a specific test, first set `IRONPYTHONPATH` to the directory containing the Ironclad package in the `out` directory, and the `DLLs` and `site-packages` directories of CPython 3.4. E.g. to run a test for a debug build on .NET 6.0 in PowerShell:
+To run a specific test, first set `IRONPYTHONPATH` to the directory containing the Ironclad package in the `out` directory, and the `DLLs` and `site-packages` directories of CPython 3.4. E.g. to run a test for a debug build on .NET 6.0 in PowerShell on Windows:
 ```powershell
 $env:IRONPYTHONPATH = ".\out\debug\net6.0;C:\Python34\DLLs;C:\Python34\Lib\site-packages"
 ```
@@ -83,8 +83,8 @@ $env:TESTDATA_BUILDDIR = ".\build\debug\net6.0\tests\data"
 ```
 
 Finally run the test with:
-```powershell
-\path\to\ipy.exe .\runtests.py tests.<testtfile>.<testcase>
+```
+\path\to\ipy.exe .\runtests.py tests.«testtfile».«testcase»
 ```
 
 Use `ipy.exe` for the same .NET CLR as the one Ironclad under test is targeting. E.g.
@@ -95,6 +95,7 @@ Use `ipy.exe` for the same .NET CLR as the one Ironclad under test is targeting.
 
 = Ironclad 2.7 =
 Ironclad 2.7 only builds as a 32-bit package.
+
 == Building on Windows ==
 === Install build dependencies ===
 * Python 2.7 https://www.python.org/ftp/python/2.7.8/python-2.7.8.msi[python-2.7.8.msi]
