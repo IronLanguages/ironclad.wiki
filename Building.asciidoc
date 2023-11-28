@@ -44,7 +44,7 @@ The above setup is sufficient to build Ironclad with Clang (which is the default
 === Edit SCons script ===
 
 Ironclad's build process is configured by `main.scons` in the project root directory. Go to the section marked PLATFORM-SPECIFIC GLOBALS,
-and change anything that looks wrong for your system. The values provided in current `main.scons` are known to work with the Docker container and Windows 11 x64 with the following assumptions:
+and change anything that looks wrong for your system. The values provided in current `main.scons` are known to work with the Docker container and on Windows 11 x64 with the following assumptions:
 
 * IronPython for .NET Framework installed using Chocolatey
 * IronPython for .NET installed as a dotnet tool IronPython.Console
@@ -53,7 +53,7 @@ and change anything that looks wrong for your system. The values provided in cur
 
 === Build ===
 
-Having done the above, running `scons` in the project root directory, from a `cmd.exe` shell or PowerShell, should build everything required by Ironclad. By default, it will build a release configuration targeting the .NET Framework. To build for other frameworks or configurations, use SCons build parameters on the `scons` command line, like `scons framework=all configuration=debug`. Run `scons -h` for info about supported build parameters and options, their accepted values, and where the final build aritacts are placed.
+Having done the above, running `scons` in the project root directory (`C:\ironclad` in Docker container), in your favourite shell, should build everything required by Ironclad. By default, it will build a release configuration targeting the .NET Framework. To build for other frameworks or configurations, use SCons build parameters on the `scons` command line, like `scons framework=all configuration=debug`. Run `scons -h` for info about supported build parameters and options, their accepted values, and where the final build artifacts are placed.
 
 === Clean ===
 
@@ -61,9 +61,16 @@ Run `scons -c`. Again, by default it will only clean a release configuration tar
 
 It is also possible to purge all artifacts created by any build run, by deleting the whole trees `build` and `out` in the project root directory.
 
-=== Test ===
+== Testing ==
 
-Run `scons test` with the relevant build parameters on command line. This will execute the whole test suite for the selected configuration/framework.
+=== Running complete test suite ===
+
+Run `scons test` with the relevant build parameters on command line. This will execute the whole test suite for the selected configuration/framework. E.g. to run all rests for all builds:
+```powershell
+scons test configuration=all framework=all
+```
+
+=== Running single test case ===
 
 To run a specific test, first set `IRONPYTHONPATH` to the directory containing the Ironclad package in the `out` directory, and the `DLLs` and `site-packages` directories of CPython 3.4. E.g. to run a test for a debug build on .NET 6.0 in PowerShell:
 ```powershell
@@ -87,6 +94,7 @@ Use `ipy.exe` for the same .NET CLR as the one Ironclad under test is targeting.
 ```
 
 = Ironclad 2.7 =
+Ironclad 2.7 only builds as a 32-bit package.
 == Building on Windows ==
 === Install build dependencies ===
 * Python 2.7 https://www.python.org/ftp/python/2.7.8/python-2.7.8.msi[python-2.7.8.msi]
