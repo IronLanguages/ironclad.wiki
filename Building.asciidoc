@@ -53,7 +53,7 @@ and change anything that looks wrong for your system. The values provided in cur
 
 === Build ===
 
-Having done the above, running `scons` in the project root directory (`C:\ironclad` in Docker container), in your favourite shell, should build everything required by Ironclad. By default, it will build a release configuration targeting the .NET Framework. To build for other frameworks or configurations, use SCons build parameters on the `scons` command line, like `scons framework=all configuration=debug`. The final build output is placed in directory 'out/«configuration»/«framework»'. Intermediate build artifacts are placed in 'build/«configuration»/«framework»'. Run `scons -h` for info about supported build parameters and options, their accepted values, and where the final build artifacts are placed.
+Having done the above, running `scons` in the project root directory (`C:\ironclad` in Docker container), in your favourite shell, should build everything required by Ironclad. By default, it will build a release configuration targeting the .NET Framework. To build for other frameworks or configurations, use SCons build parameters (variables) on the `scons` command line, like `scons framework=all configuration=debug`. The final build output is placed in directory 'out/«configuration»/«framework»'. Intermediate build artifacts are placed in 'build/«configuration»/«framework»'. Run `scons -h` for info about supported build parameters and options, their accepted values, and where the final build artifacts are placed. Note that build parameters on the command line are placed without leading dashes and with an equal sign.
 
 === Clean ===
 
