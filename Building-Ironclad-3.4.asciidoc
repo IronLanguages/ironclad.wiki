@@ -4,13 +4,19 @@ Ironclad 3.4 only builds as a 64-bit package. 32-bit builds are not supported.
 
 === Using a Docker container ===
 
-In the root of the project there is a `Dockerfile` that contains Docker instructions to create a Docker image suitable to run a Docker container with all tools necessary for the build of the _main_ branch of Ironclad.
+In the root of the project there is a `Dockerfile` that contains Docker instructions to create a Docker image suitable to run a Docker container with all tools necessary for the build of the _main_ branch of Ironclad. Before using it, make sure that Docker Desktop is set to use Windows containers: after starting Docker Desktop, right-click on the Docker whale icon in the status area of the Windows taskbar and make sure the popup menu entry reads _Switch to Linux containers..._. Otherwise, if it is _Switch to Windows containers..._, select that option.
 
-To create and run the container, change the current directory to the project root directory and, using PowerShell:
+To build the container image and then run the container, change the current directory to the project root directory and, using PowerShell:
 
 ```powershell
 docker build -t ironclad-build:v3.4 -m 2GB .
-docker run -it -v ${pwd}:C:\ironclad ironclad-build:v3.4
+docker run -it -v ${pwd}:C:\ironclad --name ironclad-build-v3.4 ironclad-build:v3.4
+```
+
+Subsequent re-runs of the created container can be done with:
+
+```powershell
+docker start -ai ironclad-build-v2.7 
 ```
 
 === Install build dependencies ===

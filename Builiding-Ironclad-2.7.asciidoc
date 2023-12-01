@@ -1,7 +1,28 @@
 Ironclad 2.7 only builds as a 32-bit package.
 
 == Building on Windows ==
+
+=== Using a Docker container ===
+
+In the root of the project on the _2.7_ branch, there is a `Dockerfile` that contains Docker instructions to create a Docker image suitable to run a Docker container with all tools necessary for the build of the _2.7_ branch of Ironclad. Before using it, make sure that Docker Desktop is set to use Windows containers.
+
+To build the container image and then run the container, change the current directory to the project root directory, check out branch _2.7_ and, using PowerShell:
+
+```powershell
+docker build -t ironclad-build:v2.7 -m 2GB .
+docker run -it -v ${pwd}:C:\ironclad --name ironclad-build-v2.7 ironclad-build:v2.7
+```
+
+Subsequent re-runs of the created container can be done with:
+
+```powershell
+docker start -ai ironclad-build-v2.7 
+```
+
 === Install build dependencies ===
+
+For building outside of a Docker container, install the following prerequisites:
+
 * Python 2.7 https://www.python.org/ftp/python/2.7.8/python-2.7.8.msi[python-2.7.8.msi]
 * SCons 2.3.4 http://skylink.dl.sourceforge.net/project/scons/scons/2.3.4/scons-2.3.4-setup.exe[scons-2.3.4-setup.exe]
 * mingw http://heanet.dl.sourceforge.net/project/mingw/Installer/mingw-get-setup.exe[mingw-get-setup.exe]
@@ -89,7 +110,7 @@ dependencies installed in default locations.
 MSVCR90_DLL is of particular note: to find it on your system,
 find a directory in windows/winsxs that starts with:
 
-  x86_Microsoft.VC90.CRT_1fc8b3b9a1e18e3b_9.0.21022.8_
+  x86_Microsoft.vc90.crt_1fc8b3b9a1e18e3b_9.0.
 
 ...and use the full path to the msvcr90.dll therein.
 
@@ -97,11 +118,12 @@ find a directory in windows/winsxs that starts with:
 Having done the above, running `scons` in the top-level directory,
 from a `cmd.exe` shell, should build everything required by Ironclad.
 
- $ c:\Python27\Scripts\Scones.bat
+ $ cd C:\ironclad
+ $ scons
 
 === Clean ===
 
- $ c:\Python27\Scripts\Scones.bat -c
+ $ scons -c
 
 == Testing ==
 
@@ -121,7 +143,7 @@ patch numpy:
 
 You can either fire up a complete test suite:
 
- $ c:\Python27\Scripts\Scones.bat test
+ $ scons test
 
 Or select subset, giving module, class or individual test case.
 
@@ -129,4 +151,4 @@ Or select subset, giving module, class or individual test case.
  $ ipy runtests.py tests.functionalitytest.BZ2Test.testFunctionsWork
 
 ---
-The original and outdated instructions can be found under `doc/build.txt`
+The original and outdated instructions can be found in `doc/build.txt`
