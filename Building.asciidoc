@@ -1,5 +1,5 @@
 Building and testing instructions for Ironclad are on separate pages depending on the Ironclad version:
 
-* xref:Builiding-Ironclad-3.4[Ironclad 3.4], check out branch https://github.com/IronLanguages/ironclad/tree/main[main].
-* xref:Builiding-Ironclad-2.7[Ironclad 2.7], check out branch https://github.com/IronLanguages/ironclad/tree/2.7[2.7]. This version is currently not being actively developed.
+* xref:Building-Ironclad-3.4[Ironclad 3.4], check out branch https://github.com/IronLanguages/ironclad/tree/main[main].
+* xref:Building-Ironclad-2.7[Ironclad 2.7], check out branch https://github.com/IronLanguages/ironclad/tree/2.7[2.7]. This version is currently not being actively developed.
 * https://github.com/IronLanguages/ironclad/blob/2.7/doc/build.txt[Ironclad 2.6] (obsolete)
