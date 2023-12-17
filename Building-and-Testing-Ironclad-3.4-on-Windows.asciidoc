@@ -16,7 +16,7 @@ docker run -it -v ${pwd}:C:\ironclad --name ironclad-build-v3.4 ironclad-build:v
 Subsequent re-runs of the created container can be done with:
 
 ```powershell
-docker start -ai ironclad-build-v2.7 
+docker start -ai ironclad-build-v3.4
 ```
 
 === Install build dependencies ===
