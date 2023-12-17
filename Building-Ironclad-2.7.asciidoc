@@ -150,5 +150,10 @@ Or select subset, giving module, class or individual test case.
  $ set IRONPYTHONPATH=.;C:\Python27\DLLs;C:\Python27\Lib\site-packages
  $ ipy runtests.py tests.functionalitytest.BZ2Test.testFunctionsWork
 
+== TODO: ==
+
+- re-populate `stub/*` based on cpython 2.7.8
+
 ---
 The original and outdated instructions can be found in `doc/build.txt`
+
