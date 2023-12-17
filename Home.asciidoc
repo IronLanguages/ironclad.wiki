@@ -1,8 +1,5 @@
-= Welcome to the ironclad wiki! =
+= Welcome to the Ironclad wiki! =
 
 
-Up to date link:building[building instructions].
+* Up to date link:Building[building instructions].
 
-TODO:
-
-- re-populate `stub/*` based on cpython 2.7.8
