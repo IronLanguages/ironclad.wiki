@@ -1,4 +1,4 @@
-Ironclad 2.7 only builds as a 32-bit package.
+Ironclad 2.7 only builds as a 32-bit package. Only Windows builds are supported.
 
 == Building on Windows ==
 
