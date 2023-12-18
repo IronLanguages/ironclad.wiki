@@ -55,6 +55,8 @@ Despite the name of the flag `--global`, it installs for the current user only.
 
   2. Install the Anaconda3 distribution. Version 2.3.0 comes with Python 3.4.3 in the root environment. Download file https://repo.anaconda.com/archive/Anaconda3-2.3.0-Linux-x86_64.sh and execute as root with option `-p /opt/anaconda3`. The installation prefix (`-p /opt/anaconda3`) can be anywhere but this wiki assumes this location.
 
+Note that Ironclad built for Anaconda3 can only be used with Anaconda packages, and when built for CPython "Core", it can only be used with regular packages (installed using `pip` or built from sources).
+
 Clone Ironclad using Git:
 
 ```bash
